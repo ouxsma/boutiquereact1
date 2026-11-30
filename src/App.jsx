@@ -1,5 +1,20 @@
+import "./App.css";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import ProductCard from "./components/ProductCard";
+
 const App = () => {
-  return <h1>Ma Boutique</h1>;
+  return (
+    <>
+      <Header />
+      <main>
+        <ProductCard />
+        <ProductCard />
+        <ProductCard />
+      </main>
+      <Footer />
+    </>
+  );
 };
 
 export default App;

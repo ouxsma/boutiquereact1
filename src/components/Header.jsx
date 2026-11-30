@@ -3,9 +3,9 @@ const Header = () => {
     <header className="header">
       <h1>Ma Boutique</h1>
       <nav>
-        <a href="#">Accueil</a>
-        <a href="#">Produits</a>
-        <a href="#">Panier</a>
+        <a href="">Accueil</a>
+        <a href="">Produits</a>
+        <a href="">Panier</a>
       </nav>
     </header>
   );
