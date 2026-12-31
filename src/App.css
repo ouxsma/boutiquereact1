@@ -69,3 +69,4 @@ footer {
 .panier { max-width: 500px; margin: 0 auto; padding: 0; list-style: none; background: white; }
 .panier li { display: flex; justify-content: space-between; gap: 12px; padding: 10px; border-bottom: 1px solid #ddd; }
 .panier .total { justify-content: flex-end; font-weight: bold; }
+.carte .coeur { background: none; border: none; color: #dc2626; font-size: 20px; }

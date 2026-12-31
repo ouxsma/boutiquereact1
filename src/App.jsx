@@ -10,6 +10,16 @@ import Panier from "./components/Panier.jsx";
 const App = () => {
     const [panier, setPanier] = useState([]);
 
+  const [favoris, setFavoris] = useState([]);
+
+  const basculerFavori = (id) => {
+    if (favoris.includes(id)) {
+      setFavoris(favoris.filter((favori) => favori !== id));
+    } else {
+      setFavoris([...favoris, id]);
+    }
+  };
+
   const ajouterAuPanier = (produit) => {
     const dejaPresent = panier.some((article) => article.id === produit.id);
     if (!dejaPresent) {
@@ -23,7 +33,10 @@ const App = () => {
     <>
       <Header nombreArticles={panier.length} />
       <Section titre="Nos produits">
-        <ProductList produits={produits} ajouterAuPanier={ajouterAuPanier} />
+        <ProductList produits={produits} 
+        ajouterAuPanier={ajouterAuPanier}
+        favoris={favoris}
+        basculerFavori={basculerFavori} />
       </Section>
       <Section titre="Mon panier">
         <Panier articles={panier} supprimerDuPanier={supprimerDuPanier} />
