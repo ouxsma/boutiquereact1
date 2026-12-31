@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background: #1f2937;
+  color: white;
+}
+
+header a {
+  color: white;
+  margin-left: 16px;
+  text-decoration: none;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  background: #1f2937;
+  color: white;
+}
+
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.cartes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.carte {
+  width: 180px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px #0002;
+}
+
+.carte img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.carte button {
+  padding: 8px 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}

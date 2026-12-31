@@ -1,13 +1,12 @@
-const ProductCard = () => {
+import { formatPrix } from "../utils/format.js";
+
+const ProductCard = ({ title, price, thumbnail }) => {
   return (
-    <article className="card">
-      <img
-        src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"
-        alt="Essence Mascara Lash Princess"
-      />
-      <h3>Essence Mascara Lash Princess</h3>
-      <p className="prix">9.99 €</p>
-      <button className="btn">Ajouter au panier</button>
+    <article className="carte">
+      <img src={thumbnail} alt={title} />
+      <h3>{title}</h3>
+      <p>{formatPrix(price)}</p>
+      <button>Ajouter au panier</button>
     </article>
   );
 };
