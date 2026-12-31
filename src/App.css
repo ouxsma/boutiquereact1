@@ -73,3 +73,6 @@ footer {
 .filtres button { margin: 4px; padding: 8px 14px; background: white; color: #2563eb; border: 1px solid #2563eb; border-radius: 4px; }
 .filtres button.actif { background: #2563eb; color: white; }
 .recherche { width: 260px; padding: 8px; margin-bottom: 16px; }
+.formulaire { display: flex; flex-direction: column; gap: 10px; max-width: 320px; margin: 0 auto; }
+.formulaire input, .formulaire textarea, .formulaire select { padding: 8px; font: inherit; }
+.succes { color: #15803d; }
