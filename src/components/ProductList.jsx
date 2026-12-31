@@ -1,6 +1,6 @@
 import ProductCard from "./ProductCard.jsx";
 
-const ProductList = ({ produits }) => {
+const ProductList = ({ produits, ajouterAuPanier }) => {
     if (produits.length === 0) {
     return <p className="vide">Aucun produit</p>;
   }
@@ -14,6 +14,7 @@ const ProductList = ({ produits }) => {
           thumbnail={produit.thumbnail}
           discountPercentage={produit.discountPercentage}
           stock={produit.stock}
+          onAjouter={() => ajouterAuPanier(produit)}
         />
       ))}
     </div>

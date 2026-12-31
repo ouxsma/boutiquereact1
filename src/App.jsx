@@ -4,13 +4,22 @@ import Section from "./components/Section.jsx";
 import ProductList from "./components/ProductList.jsx";
 import produits from "./data/produits.js";
 import "./App.css";
+import { useState } from "react";
 
 const App = () => {
+    const [panier, setPanier] = useState([]);
+
+  const ajouterAuPanier = (produit) => {
+    const dejaPresent = panier.some((article) => article.id === produit.id);
+    if (!dejaPresent) {
+      setPanier([...panier, produit]);
+    }
+  };
   return (
     <>
-      <Header />
+      <Header nombreArticles={panier.length} />
       <Section titre="Nos produits">
-        <ProductList produits={produits} />
+               <ProductList produits={produits} ajouterAuPanier={ajouterAuPanier} />
       </Section>
       <Footer />
     </>
