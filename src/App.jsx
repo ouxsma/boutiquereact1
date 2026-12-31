@@ -7,6 +7,7 @@ import CategoryFilter from "./components/CategoryFilter.jsx";
 import "./App.css";
 import { useState } from "react";
 import Panier from "./components/Panier.jsx";
+import BarreRecherche from "./components/BarreRecherche.jsx";
 
 const App = () => {
     const [panier, setPanier] = useState([]);
@@ -30,13 +31,19 @@ const App = () => {
     const supprimerDuPanier = (id) => {
     setPanier(panier.filter((article) => article.id !== id));
   };
-  const [categorie, setCategorie] = useState("tous");
-  const produitsAffiches =
-    categorie === "tous" ? produits : produits.filter((p) => p.category === categorie);
+    const [categorie, setCategorie] = useState("tous");
+  const [recherche, setRecherche] = useState("");
+
+  const produitsAffiches = produits.filter(
+    (p) =>
+      (categorie === "tous" || p.category === categorie) &&
+      p.title.toLowerCase().includes(recherche.toLowerCase())
+  );
   return (
     <>
       <Header nombreArticles={panier.length} />
       <Section titre="Nos produits">
+        <BarreRecherche recherche={recherche} onRecherche={setRecherche} />
         <Section titre="Catégories">
         <CategoryFilter
           categories={categories}

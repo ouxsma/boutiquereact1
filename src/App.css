@@ -72,3 +72,4 @@ footer {
 .carte .coeur { background: none; border: none; color: #dc2626; font-size: 20px; }
 .filtres button { margin: 4px; padding: 8px 14px; background: white; color: #2563eb; border: 1px solid #2563eb; border-radius: 4px; }
 .filtres button.actif { background: #2563eb; color: white; }
+.recherche { width: 260px; padding: 8px; margin-bottom: 16px; }
