@@ -1,6 +1,9 @@
 import ProductCard from "./ProductCard.jsx";
 
 const ProductList = ({ produits }) => {
+    if (produits.length === 0) {
+    return <p className="vide">Aucun produit</p>;
+  }
   return (
     <div className="cartes">
       {produits.map((produit) => (
@@ -9,6 +12,8 @@ const ProductList = ({ produits }) => {
           title={produit.title}
           price={produit.price}
           thumbnail={produit.thumbnail}
+          discountPercentage={produit.discountPercentage}
+          stock={produit.stock}
         />
       ))}
     </div>

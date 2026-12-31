@@ -61,3 +61,8 @@ footer {
   border: none;
   border-radius: 4px;
 }
+.carte { position: relative; }
+.badge { position: absolute; top: 8px; padding: 3px 6px; color: white; font-size: 11px; border-radius: 3px; }
+.promo { left: 8px; background: #dc2626; }
+.stock { right: 8px; background: #d97706; }
+.vide { color: #6b7280; }
