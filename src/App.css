@@ -70,3 +70,5 @@ footer {
 .panier li { display: flex; justify-content: space-between; gap: 12px; padding: 10px; border-bottom: 1px solid #ddd; }
 .panier .total { justify-content: flex-end; font-weight: bold; }
 .carte .coeur { background: none; border: none; color: #dc2626; font-size: 20px; }
+.filtres button { margin: 4px; padding: 8px 14px; background: white; color: #2563eb; border: 1px solid #2563eb; border-radius: 4px; }
+.filtres button.actif { background: #2563eb; color: white; }
