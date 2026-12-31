@@ -2,7 +2,8 @@ import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Section from "./components/Section.jsx";
 import ProductList from "./components/ProductList.jsx";
-import produits from "./data/produits.js";
+import produits, { categories } from "./data/produits.js";
+import CategoryFilter from "./components/CategoryFilter.jsx";
 import "./App.css";
 import { useState } from "react";
 import Panier from "./components/Panier.jsx";
@@ -29,11 +30,21 @@ const App = () => {
     const supprimerDuPanier = (id) => {
     setPanier(panier.filter((article) => article.id !== id));
   };
+  const [categorie, setCategorie] = useState("tous");
+  const produitsAffiches =
+    categorie === "tous" ? produits : produits.filter((p) => p.category === categorie);
   return (
     <>
       <Header nombreArticles={panier.length} />
       <Section titre="Nos produits">
-        <ProductList produits={produits} 
+        <Section titre="Catégories">
+        <CategoryFilter
+          categories={categories}
+          categorieActive={categorie}
+          onChoisir={setCategorie}
+        />
+      </Section>
+        <ProductList produits={produitsAffiches} 
         ajouterAuPanier={ajouterAuPanier}
         favoris={favoris}
         basculerFavori={basculerFavori} />
