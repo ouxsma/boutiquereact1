@@ -66,3 +66,6 @@ footer {
 .promo { left: 8px; background: #dc2626; }
 .stock { right: 8px; background: #d97706; }
 .vide { color: #6b7280; }
+.panier { max-width: 500px; margin: 0 auto; padding: 0; list-style: none; background: white; }
+.panier li { display: flex; justify-content: space-between; gap: 12px; padding: 10px; border-bottom: 1px solid #ddd; }
+.panier .total { justify-content: flex-end; font-weight: bold; }

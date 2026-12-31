@@ -5,6 +5,7 @@ import ProductList from "./components/ProductList.jsx";
 import produits from "./data/produits.js";
 import "./App.css";
 import { useState } from "react";
+import Panier from "./components/Panier.jsx";
 
 const App = () => {
     const [panier, setPanier] = useState([]);
@@ -15,11 +16,17 @@ const App = () => {
       setPanier([...panier, produit]);
     }
   };
+    const supprimerDuPanier = (id) => {
+    setPanier(panier.filter((article) => article.id !== id));
+  };
   return (
     <>
       <Header nombreArticles={panier.length} />
       <Section titre="Nos produits">
-               <ProductList produits={produits} ajouterAuPanier={ajouterAuPanier} />
+        <ProductList produits={produits} ajouterAuPanier={ajouterAuPanier} />
+      </Section>
+      <Section titre="Mon panier">
+        <Panier articles={panier} supprimerDuPanier={supprimerDuPanier} />
       </Section>
       <Footer />
     </>
